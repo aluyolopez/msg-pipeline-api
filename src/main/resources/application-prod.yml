@@ -9,3 +9,8 @@ app:
 logging:
   level:
     com.msgpipeline: INFO
+    
+management:
+  health:
+    diskspace:
+      enabled: false
