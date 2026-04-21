@@ -1,13 +1,42 @@
 # =========================
-# Reglas Específicas del Proyecto
+# Archivos de Compilación y Empaquetado
 # =========================
+# Ignorar carpetas de salida de compilación
+bin/
+build/
+out/
+
 # Ignorar archivos empaquetados generados en el proyecto
 *.jar
 *.zip
+*.war
+*.ear
 
 # ¡IMPORTANTE! Excepción para Gradle Wrapper
 # El wrapper sí debe subirse al repositorio para que otros puedan compilar el proyecto
 !gradle/wrapper/gradle-wrapper.jar
+
+# =========================
+# Herramienta de Construcción: Gradle
+# =========================
+.gradle/
+# Ignorar configuración de la GUI de Gradle
+gradle-app.setting
+# Caché del proyecto
+.gradletasknamecache
+
+# =========================
+# Lenguaje: Java
+# =========================
+# Archivos compilados sueltos
+*.class
+
+# Archivos de registro (logs)
+*.log
+
+# Archivos temporales de la máquina virtual (Crash reports)
+hs_err_pid*
+replay_pid*
 
 # =========================
 # Entorno: macOS
@@ -27,30 +56,7 @@ Icon
 __MACOSX/
 
 # =========================
-# Lenguaje: Java
-# =========================
-# Archivos compilados
-*.class
-
-# Archivos de registro (logs)
-*.log
-
-# Archivos temporales de la máquina virtual (Crash reports)
-hs_err_pid*
-replay_pid*
-
-# =========================
-# Herramienta de Construcción: Gradle
-# =========================
-.gradle/
-build/
-# Ignorar configuración de la GUI de Gradle
-gradle-app.setting
-# Caché del proyecto
-.gradletasknamecache
-
-# =========================
-# Editor/IDE: Visual Studio & VS Code
+# Editores e IDEs (Visual Studio, VS Code, Eclipse, IntelliJ)
 # =========================
 # Visual Studio Code
 .vscode/
@@ -63,3 +69,14 @@ gradle-app.setting
 *.suo
 *.user
 *.ide
+
+# Eclipse (Genera la carpeta bin/ usualmente)
+.metadata
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
