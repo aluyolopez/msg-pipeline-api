@@ -1,0 +1,12 @@
+# application-local.yml — solo para desarrollo local
+app:
+  aws:
+    region: us-east-1
+    dynamodb-table: msg-pipeline-messages
+    sqs-queue-url: http://localhost:4566/000000000000/msg-pipeline-queue  # LocalStack
+  log-level: DEBUG
+
+logging:
+  level:
+    com.msgpipeline: DEBUG
+    org.springframework.web: INFO
