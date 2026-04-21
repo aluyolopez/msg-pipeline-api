@@ -1,0 +1,93 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.13'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.msgpipeline'
+version = '0.0.1'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.16'
+	compileOnly 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	// OpenAPI 3.0 Documentation
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.3"
+	// AWS Serverless Java Container: adapta Spring Boot al runtime Lambda.
+    // Convierte APIGatewayProxyRequestEvent → HttpServletRequest de Spring MVC.
+    implementation "com.amazonaws.serverless:aws-serverless-java-container-springboot3:2.0.3"
+
+    // AWS Lambda Core: clases base RequestHandler, Context, etc.
+    implementation "com.amazonaws:aws-lambda-java-core:1.2.3"
+
+    // AWS Lambda Events: APIGatewayProxyRequestEvent, SQSEvent, etc.
+    implementation "com.amazonaws:aws-lambda-java-events:3.11.4"
+
+    // AWS SDK v2 para DynamoDB (se usará en Sesión 03)
+    implementation platform("software.amazon.awssdk:bom:2.25.40")
+    implementation "software.amazon.awssdk:dynamodb"
+    implementation "software.amazon.awssdk:sqs"
+
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// bootJar — genera el JAR ejecutable de Spring Boot (necesario para compilar)
+bootJar {
+    archiveFileName = 'msg-pipeline-orchestrator.jar'
+}
+ 
+// lambdaJar — genera el JAR PLANO compatible con AWS Lambda
+// AWS Lambda requiere las clases en la raíz del JAR, no en BOOT-INF/classes/
+tasks.register('lambdaJar', Jar) {
+    archiveFileName = 'msg-pipeline-orchestrator-lambda.jar'
+    // Incluye las clases compiladas del proyecto en la raíz del JAR
+    from sourceSets.main.output
+    // Incluye todas las dependencias desempaquetadas
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.collect {
+            it.isDirectory() ? it : zipTree(it)
+        }
+    }
+    // Evita errores por archivos duplicados entre jars de dependencias
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Tarea para generar un ZIP compatible nativamente con AWS Lambda
+task buildZip(type: Zip) {
+    archiveFileName = "msg-pipeline-orchestrator-lambda.zip"
+    
+    // 1. Incluye tus clases compiladas en la raíz del ZIP
+    from sourceSets.main.output
+    
+    // 2. Incluye todas las dependencias intactas (sin descomprimir) en la carpeta lib/
+    into('lib') {
+        from configurations.runtimeClasspath
+    }
+}
