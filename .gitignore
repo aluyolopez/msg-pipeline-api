@@ -1,82 +1,37 @@
-# =========================
-# Archivos de Compilación y Empaquetado
-# =========================
-# Ignorar carpetas de salida de compilación
-bin/
+HELP.md
+.gradle
 build/
-out/
-
-# Ignorar archivos empaquetados generados en el proyecto
-*.jar
-*.zip
-*.war
-*.ear
-
-# ¡IMPORTANTE! Excepción para Gradle Wrapper
-# El wrapper sí debe subirse al repositorio para que otros puedan compilar el proyecto
 !gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
 
-# =========================
-# Herramienta de Construcción: Gradle
-# =========================
-.gradle/
-# Ignorar configuración de la GUI de Gradle
-gradle-app.setting
-# Caché del proyecto
-.gradletasknamecache
-
-# =========================
-# Lenguaje: Java
-# =========================
-# Archivos compilados sueltos
-*.class
-
-# Archivos de registro (logs)
-*.log
-
-# Archivos temporales de la máquina virtual (Crash reports)
-hs_err_pid*
-replay_pid*
-
-# =========================
-# Entorno: macOS
-# =========================
-.DS_Store
-.AppleDouble
-.LSOverride
-Icon
-._*
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-.com.apple.timemachine.donotpresent
-__MACOSX/
-
-# =========================
-# Editores e IDEs (Visual Studio, VS Code, Eclipse, IntelliJ)
-# =========================
-# Visual Studio Code
-.vscode/
-*.code-workspace
-.history/
-
-# Visual Studio (Mac) / Metadatos generales
-.vs/
-*.userprefs
-*.suo
-*.user
-*.ide
-
-# Eclipse (Genera la carpeta bin/ usualmente)
-.metadata
-.project
+### STS ###
+.apt_generated
 .classpath
-.settings/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
-# IntelliJ IDEA
-.idea/
-*.iml
+### IntelliJ IDEA ###
+.idea
 *.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
